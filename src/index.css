@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/*
+ * Card width and height are set by the selected template.
+ * The card is a size query container so text and spacing can
+ * respond to physical card dimensions without scaling the
+ * entire content grid horizontally.
+ */
+.business-card {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  container-type: size;
+  container-name: business-card;
+  aspect-ratio: var(--card-aspect-ratio, 88.9 / 50.8);
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.card-content-grid {
+  position: absolute;
+  inset: 4%;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-flow: row;
+  grid-auto-rows: min-content;
+  align-content: start;
+  gap: clamp(2px, min(1.5cqh, 0.9cqw), 8px);
+  min-width: 0;
+  min-height: 0;
+}
+
+.business-card-qr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+}
+
+.card-dimension-field input::-webkit-outer-spin-button,
+.card-dimension-field input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.card-dimension-field input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 0;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  [data-card-export-root="true"],
+  [data-card-export-root="true"] * {
+    visibility: visible !important;
+  }
+
+  [data-card-export-root="true"] {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: var(--card-width-print, 88.9mm) !important;
+    height: var(--card-height-print, 50.8mm) !important;
+    max-width: none !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
