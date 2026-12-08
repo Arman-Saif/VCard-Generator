@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
-/*
- * Card width and height are set by the selected template.
- * The card is a size query container so text and spacing can
- * respond to physical card dimensions without scaling the
- * entire content grid horizontally.
- */
+:root {
+  color-scheme: light !important;
+}
+
+html,
+body,
+#root {
+  color-scheme: light !important;
+}
+
 .business-card {
   position: relative;
   isolation: isolate;
